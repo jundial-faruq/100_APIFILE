@@ -99,3 +99,23 @@ Penulis.findByPk(penulis_id);
         });
     }
 }
+
+async function update(req, res) {
+    try {
+        const { id } = req.params;
+
+        const { 
+            judul, 
+            sinopsis, 
+            tahun_terbit, 
+            penulis_id, 
+            genre_ids 
+        } = req.body;
+
+        const komik = await Komik.findByPk(id);
+
+        if (!komik) {
+            return res.status(404).json({ 
+                message: "Komik tidak ditemukan" 
+            });
+        }
