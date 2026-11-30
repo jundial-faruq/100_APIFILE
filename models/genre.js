@@ -7,7 +7,7 @@ module.exports = (sequelize, DataTypes) => {
         },
         nama: {
             type: DataTypes.STRING,
-            allowNull: false
+            allowNull: false,
             unique: true
         },
         deskripsi: {
@@ -19,4 +19,14 @@ module.exports = (sequelize, DataTypes) => {
         timestamps: true,
     });
 
-    
+    genre.associate = (models) => {
+        
+        genre.belongsToMany(models.Komik, {
+            through: "Komik_genre",
+            foreignKey: "genre_id", 
+            otherKey: "komik_id",
+            as: "komiks"
+        });
+    };
+    return Penulis;
+}
