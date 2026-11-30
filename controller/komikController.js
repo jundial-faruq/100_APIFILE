@@ -38,7 +38,6 @@ async function create(req, res) {
             judul, 
             sinopsis, 
             tahun_terbit, 
-            gambar, 
             penulis_id, 
             genre_id 
         } = req.body;
@@ -50,3 +49,21 @@ Penulis.findByPk(penulis_id);
                 message: "Penulis tidak ditemukan" 
             });
         }
+
+        const gambar = req.file 
+        ? req.file.filename 
+        : null;
+
+        const komik = await Komik.create({
+            judul,
+            sinopsis,
+            tahun_terbit,
+            gambar,
+            penulis_id
+        });
+
+        if (genre_id && genre_id.length > 0) {
+            const genres = await Genre.findAll({
+                where: { 
+                    id: genre_id }
+            });
