@@ -8,4 +8,9 @@ module.exports = (sequelize, DataTypes) => {
         judul: {
             type: DataTypes.STRING,
             allowNull: false
+        },
+        sinopsis: {
+            type: DataTypes.TEXT,
+            allowNull: false
+        },
         
