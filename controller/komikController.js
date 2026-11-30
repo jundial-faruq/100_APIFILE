@@ -88,3 +88,14 @@ Penulis.findByPk(penulis_id);
             ]
         });
 
+        return res.status(201).json({
+            message: "Komik berhasil ditemukan",
+            data: result
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+}
