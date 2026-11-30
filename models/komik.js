@@ -13,4 +13,16 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.TEXT,
             allowNull: false
         },
-        
+        tahun_terbit: {
+            type: DataTypes.INTEGER,
+            allowNull: false
+        },
+        gambar: {
+            type: DataTypes.STRING,
+            allowNull: true
+        },
+        penulis_id: {
+            type: DataTypes.INTEGER,
+            allowNull: false
+        }
+    }, {
