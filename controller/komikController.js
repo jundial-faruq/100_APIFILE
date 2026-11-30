@@ -62,8 +62,29 @@ Penulis.findByPk(penulis_id);
             penulis_id
         });
 
-        if (genre_id && genre_id.length > 0) {
+        if (genre_ids && genre_ids.length > 0) {
             const genres = await Genre.findAll({
                 where: { 
-                    id: genre_id }
+                    id: genre_ids 
+                }
             });
+
+            await komik.setGenres(genres);
+        }
+
+        const result = await Komik.findByPk(komik.id, {
+            include: [
+                {
+                    model: Penulis,
+                    as: 'penulis',
+                },
+                {
+                    model: Genre,
+                    as: "genres",
+                    through: {
+                        attributes: []
+                    }
+                }
+            ]
+        });
+
